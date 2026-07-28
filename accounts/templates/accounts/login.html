@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="padding-top:100px; max-width: fit-content;margin-left: auto;margin-right: auto;text-align:center;">
+    <h2><i class="fa fa-user-md"></i> Doctor’s Office Management</h2>
+    <br>
+    <div style="text-align:center;background:#ececec;border-radius:8px;padding:10px;">
+        {% if messages %}
+        <div class="container mt-3">
+            {% for message in messages %}
+            <div class="alert alert-danger">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %} 
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="id_username">Email:</label>
+                <input type="email" name="username" id="id_username" class="form-control" 
+                    style="width: 300px; margin: auto; padding: 5px; border: 1px solid #ccc; border-radius: 5px;">
+            </div>
+            <br>
+            <div class="form-group">
+                <label for="id_password">Password:</label>
+                <input type="password" name="password" id="id_password" class="form-control" 
+                    style="width: 300px; margin: auto; padding: 5px; border: 1px solid #ccc; border-radius: 5px;">
+            </div>
+            <br>
+            <button type="submit" class="btn btn-primary" style="width:150px;margin-bottom:10px;"><i class="fa fa-sign-in"></i> Log in</button>
+            <br>
+            <a href="{% url 'password_reset' %}">I forgot my password</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

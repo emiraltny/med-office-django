@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5" style="padding-top:100px;">
+    <a href="{% url 'doctor_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    <a href="{% url 'register' %}" class="btn btn-primary">Create</a><br><br>
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %} 
+    <h2>Secretaries List</h2>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for secretary in secretaries %}
+            <tr>
+                <td>{{ secretary.id }}</td>
+                <td>{{ secretary.email }}</td>
+                <td>
+                    <a href="{% url 'edit_user' secretary.id %}" class="btn btn-secondary btn-sm">Edit</a>
+                    <a href="{% url 'delete_user' secretary.id %}" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this secretary?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

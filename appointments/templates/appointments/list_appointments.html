@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="padding-top:100px;">
+    <a href="{% url 'secretary_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    <a href="{% url 'appointments:create_appointment' %}" class="btn btn-primary">Create</a><br><br>
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <h2>Active Appointments</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Appointment Time</th>
+                <th>Doctor</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.patient_name }}</td>
+                <td>{{ appointment.appointment_time }}</td>
+                <td>{{ appointment.doctor }}</td>
+                <td>
+                    <a href="{% url 'appointments:cancel_appointment' appointment.pk %}" class="btn btn-danger">Cancel</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

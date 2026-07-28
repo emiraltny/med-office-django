@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="padding-top:100px; max-width: fit-content;margin-left: auto;margin-right: auto;text-align:center;">
+    <h2>Edit Medicine: {{ medicine.name }}</h2>
+    <br>
+    <div style="text-align:center;background:#ececec;border-radius:8px;padding:10px;">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ form.as_p }}
+            </div>
+            <button type="submit" class="btn btn-success">Update</button>
+            <a href="{% url 'medicines:list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

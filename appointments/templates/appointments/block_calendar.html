@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <a href="{% url 'doctor_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a><br><br>
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %} 
+    <h2 style="text-align:center;">Block Calendar</h2>
+    <br>
+    <div style="text-align:center;background:#ececec;border-radius:8px;padding:10px;max-width:400px;margin-left: auto;margin-right: auto;">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="start_time" class="form-label">Start Time</label>
+                <input type="datetime-local" id="start_time" name="start_time" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="end_time" class="form-label">End Time</label>
+                <input type="datetime-local" id="end_time" name="end_time" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Block Time</button>
+        </form>
+    </div>
+
+    <h3 class="mt-5" style="text-align:center;">Blocked Times</h3>
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for block in blocked_times %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ block.start_time }}</td>
+                    <td>{{ block.end_time }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'appointments:delete_block' block.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

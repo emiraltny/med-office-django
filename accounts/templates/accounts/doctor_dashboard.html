@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="padding-top:100px; max-width: fit-content;margin-left: auto;margin-right: auto;">
+    <h2>Welcome to Doctor Dashboard</h2>
+    <br>
+    <div style="text-align:center;background:#ececec;border-radius:8px;padding:7px;">
+        <h4><i class="fa fa-vcard"></i> Secretaries</h4>
+        <a href="{% url 'user_list' %}" class="btn btn-primary" style="color:white;"><i class="fa fa-list-ul"></i> View</a>
+        <a href="{% url 'register' %}" class="btn btn-primary" style="color:white;"><i class="fa fa-plus"></i> Create</a>
+        <br><br>
+        <h4><i class="fa fa-medkit"></i> Medicines</h4>
+        <a href="/medicines/" class="btn btn-primary" style="color:white;"><i class="fa fa-list-ul"></i> View</a>
+        <a href="/medicines/create" class="btn btn-primary" style="color:white;"><i class="fa fa-plus"></i> Create</a>
+        <br><br>
+        <h4><i class="fa fa-user"></i> Patient’s Examination</h4>
+        <a href="/patients/" class="btn btn-primary" style="color:white;"><i class="fa fa-list-ul"></i> View</a>
+        <a href="/patients/create" class="btn btn-primary" style="color:white;"><i class="fa fa-plus"></i> Create</a>
+        <br><br>
+        <h4><i class="fa fa-calendar-o"></i> Block Calendar</h4>
+        <a href="{% url 'appointments:block_calendar' %}" class="btn btn-primary" style="color:white;"><i class="fa fa-list-ul"></i> View</a>
+        <hr>
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"><i class="fa fa-sign-out"></i> Logout</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

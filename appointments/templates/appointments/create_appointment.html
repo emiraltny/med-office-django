@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="padding-top:100px; max-width: fit-content;margin-left: auto;margin-right: auto;text-align:center;">
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <h2>Create Appointment</h2>
+    <br>
+    <div style="text-align:center;background:#ececec;border-radius:8px;padding:10px;">
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="{{ form.patient_name.id_for_label }}">Patient Name</label>
+                {{ form.patient_name }}
+            </div><br>
+            <div class="form-group">
+                <label for="{{ form.appointment_time.id_for_label }}">Appointment Time</label>
+                <input 
+                    type="datetime-local" 
+                    id="{{ form.appointment_time.id_for_label }}" 
+                    name="appointment_time" 
+                    class="form-control"
+                    value="{{ form.appointment_time.value|date:'Y-m-d\TH:i' }}"
+                >
+            </div><br>
+            <div class="form-group">
+                <label for="{{ form.doctor.id_for_label }}">Doctor</label>
+                {{ form.doctor }}
+            </div><br>
+            <button type="submit" class="btn btn-primary">Create Appointment</button>
+            <a href="{% url 'appointments:list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
